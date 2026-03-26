@@ -29,18 +29,33 @@ public class UserController {
     }
     //search ninja by id(READ)
     @GetMapping ("/mostrarId/{id}")
-    public NinjaDto searchById(@PathVariable Long id){
-       return ninjaService.listarPorId(id);
+    public ResponseEntity<String> searchById(@PathVariable Long id){
+       NinjaDto ninja = ninjaService.listarPorId(id);
+       if (ninja != null){
+           return ResponseEntity.ok("Ninja com id: " + id + " encontrado");
+       }else{
+           return ResponseEntity
+                   .status(HttpStatus.NOT_FOUND)
+                   .body("Ninja com id: " + id + " nao encontrado");
+       }
     }
     //show ninja(READ)
     @GetMapping ("/mostrar")
-    public List<NinjaDto> showNinjas(){
-        return ninjaService.listarNinjas();
+    public ResponseEntity<List<NinjaDto>> showNinjas(){
+        List<NinjaDto> ninja = ninjaService.listarNinjas();
+        return ResponseEntity.ok(ninja);
     }
     //alter ninja(UPDATE)
     @PutMapping("/alterar/{id}")
-    public NinjaDto modificar(@PathVariable Long id, @RequestBody NinjaDto ninjaDto){
-        return ninjaService.modificar(id,ninjaDto);
+    public ResponseEntity<?> modificar(@PathVariable Long id, @RequestBody NinjaDto ninjaDto){
+        NinjaDto ninja = ninjaService.modificar(id,ninjaDto);
+        if(ninja != null){
+            return ResponseEntity.ok("Ninja alterado sucesso\n" + ninja);
+        }else{
+            return ResponseEntity
+                    .status(HttpStatus.NOT_FOUND)
+                    .body("Ninja com id: " + id + " nao encontrado");
+        }
     }
     //delete ninja(DELETE)
     @DeleteMapping("/delete/{id}")
