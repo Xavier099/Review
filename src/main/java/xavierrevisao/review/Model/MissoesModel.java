@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.util.List;
 
@@ -13,6 +14,7 @@ import java.util.List;
 @Table (name = "missoes")
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString
 public class MissoesModel {
 
     @Id
@@ -26,6 +28,7 @@ public class MissoesModel {
     private String descricao;
 
     @Column (name = "difficulty")
+    private String dificulty;
 
     @OneToMany (mappedBy = "missoes")
     @JsonIgnore

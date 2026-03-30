@@ -13,6 +13,7 @@ public class NinjaMapper {
         ninjaModel.setName(ninjaDto.getName());
         ninjaModel.setEmail(ninjaDto.getEmail());
         ninjaModel.setIdade(ninjaDto.getIdade());
+        ninjaModel.setRank(ninjaDto.getRank());
         ninjaModel.setMissoes(ninjaDto.getMissoes());
         return ninjaModel;
     }
@@ -23,6 +24,7 @@ public class NinjaMapper {
         ninjaDto.setName(ninjaModel.getName());
         ninjaDto.setEmail(ninjaModel.getEmail());
         ninjaDto.setIdade(ninjaModel.getIdade());
+        ninjaDto.setRank(ninjaModel.getRank());
         ninjaDto.setMissoes(ninjaModel.getMissoes());
         return ninjaDto;
     }

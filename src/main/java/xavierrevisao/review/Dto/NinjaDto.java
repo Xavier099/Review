@@ -14,6 +14,7 @@ public class NinjaDto {
     private String name;
     private String email;
     private int idade;
+    private String rank;
     private MissoesModel missoes;
 
 }
